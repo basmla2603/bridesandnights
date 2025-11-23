@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brides&amp;Nights - Organizzazione Eventi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&amp;family=Poppins&amp;display=swap" rel="stylesheet">
+    <style>
+        /* Stili per un design elegante */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f9f8f7;
+            color: #5a4a48;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        header {
+            background: #f6e8e9;
+            color: #7a5455;
+            text-align: center;
+            padding: 40px 20px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 3rem;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        header::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background: #cbb0b1;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        header::after {
+            content: "";
+            position: absolute;
+            bottom: -40px;
+            right: -70px;
+            width: 200px;
+            height: 200px;
+            background: #e6c9ca;
+            clip-path: polygon(0 0, 100% 0, 100% 40%, 0% 100%);
+            opacity: 0.25;
+            z-index: -1;
+        }
+        nav {
+            background: #fff5f5;
+            border-bottom: 2px solid #cfb3b4;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav a {
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 1.15rem;
+            color: #7a5455;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #a86b6d;
+        }
+        section {
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+        section::before {
+            content: "";
+            position: absolute;
+            top: -50px;
+            right: -100px;
+            width: 150px;
+            height: 150px;
+            background: #cbb0b1;
+            border-radius: 40% 60% 30% 70% / 50% 30% 70% 50%;
+            opacity: 0.12;
+            z-index: -1;
+        }
+        #intro h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.7rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            text-align: center;
+            color: #6f494a;
+        }
+        #intro p {
+            font-size: 1.25rem;
+            max-width: 720px;
+            margin: 0 auto;
+            text-align: center;
+            line-height: 1.55;
+            color: #7e5f5f;
+        }
+        #services {
+            background: #f8e7e8;
+            border-radius: 16px;
+            padding: 38px 30px;
+            box-shadow: 0 7px 22px rgba(203, 144, 145, 0.22);
+            color: #7a5455;
+            margin-top: 60px;
+            position: relative;
+        }
+        #services::after {
+            content: "";
+            position: absolute;
+            bottom: -60px;
+            left: -40px;
+            width: 100px;
+            height: 100px;
+            background: #e4babd;
+            clip-path: circle(48% at 60% 65%);
+            opacity: 0.15;
+            z-index: -1;
+        }
+        #services h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        #services ul {
+            list-style: none;
+            padding: 0;
+            font-size: 1.18rem;
+        }
+        #services ul li {
+            margin: 12px 0;
+            padding-left: 28px;
+            position: relative;
+        }
+        #services ul li::before {
+            content: "✔";
+            position: absolute;
+            left: 0;
+            color: #ad7e82;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        #contact {
+            text-align: center;
+            color: #7a5455;
+            margin-top: 70px;
+        }
+        #contact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.3rem;
+            margin-bottom: 22px;
+        }
+        #contact p {
+            font-size: 1.18rem;
+            margin: 9px 0;
+        }
+        #contact a {
+            color: #7a5455;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        #contact a:hover {
+            text-decoration: underline;
+        }
+        form#clientInfoForm {
+            background: #fff2f4;
+            border-radius: 18px;
+            padding: 32px;
+            max-width: 620px;
+            margin: 50px auto 90px auto;
+            box-shadow: 0 7px 24px rgba(203, 144, 145, 0.28);
+            color: #7a5455;
+            position: relative;
+        }
+        form#clientInfoForm h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        form#clientInfoForm label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+        }
+        form#clientInfoForm input[type="text"],
+        form#clientInfoForm input[type="email"],
+        form#clientInfoForm input[type="date"],
+        form#clientInfoForm textarea {
+            width: 100%;
+            padding: 11px 16px;
+            margin-bottom: 22px;
+            border: 1.8px solid #dcb1b4;
+            border-radius: 9px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            color: #6a4a4b;
+        }
+        form#clientInfoForm textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+        form#clientInfoForm button {
+            background: #f7dadd;
+            border: none;
+            padding: 16px 28px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #8a5256;
+            cursor: pointer;
+            border-radius: 11px;
+            transition: background-color 0.3s ease;
+            display: block;
+            margin: 0 auto;
+        }
+        form#clientInfoForm button:hover {
+            background-color: #d89ea2;
+        }
+    </style>
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Grazie! La tua richiesta è stata inviata. Ti contatteremo presto.');
+        }
+    </script>
+</head>
+<body>
+    <header>
+        Brides&amp;Nights
+    </header>
+    <nav>
+        <a href="#intro">Home</a>
+        <a href="#services">Servizi</a>
+        <a href="#contact">Contatti</a>
+        <a href="#form">Prenota</a>
+    </nav>
+    <section id="intro">
+        <h1>Rendiamo il tuo evento indimenticabile</h1>
+        <p>Da Brides&amp;Nights, ci dedichiamo ad organizzare matrimoni ed eventi speciali in Italia con cura, eleganza e professionalità.</p>
+    </section>
+    <section id="services">
+        <h2>I nostri servizi</h2>
+        <ul>
+            <li>Organizzazione completa di matrimoni eleganti.</li>
+            <li>Design personalizzato delle decorazioni in base ai gusti del cliente.</li>
+            <li>Coordinamento di luci, fiori e candele per ambienti raffinati.</li>
+            <li>Organizzazione di eventi di fidanzamento e feste private.</li>
+        </ul>
+    </section>
+    <section id="contact">
+        <h2>Contattaci</h2>
+        <p>Telefono: <a href="tel:+393200728905">+39 320 072 8905</a></p>
+        <p>Email: <a href="mailto:mbnevents.391@gmail.com">mbnevents.391@gmail.com</a></p>
+        <p>Instagram: <a href="https://instagram.com/bn.weddingplanning" target="_blank">@bn.weddingplanning</a></p>
+    </section>
+    <form id="clientInfoForm" onsubmit="handleSubmit(event)">
+        <h2>Richiedi un preventivo personalizzato</h2>
+        <label for="name">Nome completo</label>
+        <input type="text" id="name" name="name">
+        <label for="location">Luogo dell'evento</label>
+        <input type="text" id="location" name="location">
+        <label for="colors">Colori preferiti per la decorazione</label>
+        <input type="text" id="colors" name="colors">
+        <label for="eventDate">Data dell'evento</label>
+        <input type="date" id="eventDate" name="eventDate">
+        <label for="additionalInfo">Ulteriori dettagli / richieste</label>
+        <textarea id="additionalInfo" name="additionalInfo"></textarea>
+        <button type="submit">Invia Richiesta</button>
+    </form>
+</body>
+</html>
